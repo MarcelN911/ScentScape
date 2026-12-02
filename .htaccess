@@ -22,6 +22,10 @@ RewriteRule ^privacidad\.html$ /privacidad/ [R=301,L,NE]
 RewriteRule ^formulario\.html$ /test-olfativo/ [R=301,L,NE]
 
 # Alte Produktseiten
+RewriteCond %{QUERY_STRING} (^|&)id=6b1044ef186fa8dade0dbb1e(&|$)
+RewriteRule ^producto\.html$ /producto/genesyx-3/? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=6b104297186fa8dade0dbb1c(&|$)
+RewriteRule ^producto\.html$ /producto/l-arta-cupido/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)id=6b103e71186fa8dade0dbb1a(&|$)
 RewriteRule ^producto\.html$ /producto/kamasutra/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)id=6b103d8b186fa8dade0dbb18(&|$)
