@@ -4,9 +4,11 @@
  * nach oben aus dem Bild gescrollt ist und man das Formular ausfüllt; zeigt Farbe, Betrag und Namen
  * live (scripts/features/gift/mobile.js). Antippen scrollt zurück zur großen Karte.
  */
-import { GIFT_COLORS, GIFT_DEFAULT_AMOUNT, GIFT_DEFAULTS } from '../../data/gift-card.js';
+import { GIFT_COLORS, GIFT_DEFAULTS } from '../../data/gift-card.js';
 import { formatCOP } from '../../scripts/utils/format.js';
 
+/** @typedef {{ amount: number }} Props */
+const { amount } = Astro.props;
 const first = GIFT_COLORS[0];
 ---
 
@@ -17,7 +19,7 @@ const first = GIFT_COLORS[0];
     data-gift-mini-card
   >
     <small>Gift Card</small>
-    <strong data-gift-mini-amount>{formatCOP(GIFT_DEFAULT_AMOUNT)}</strong>
+    <strong data-gift-mini-amount>{formatCOP(amount)}</strong>
   </span>
   <span class="gift-mini__text">
     <span>

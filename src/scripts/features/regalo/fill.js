@@ -67,7 +67,8 @@ function showParts(root, gift) {
   root.querySelector('[data-regalo-code-panel]').hidden = !real;
   root.querySelector('[data-regalo-row="until"]').hidden = !gift.until;
   root.querySelector('[data-regalo-wa]').hidden = !real;
-  root.querySelector('[data-regalo-give]').hidden = real;
+  const give = root.querySelector('[data-regalo-give]'); // fehlt, wenn keine Gift Cards verkauft werden
+  if (give) give.hidden = real;
   root.querySelector('[data-regalo-eyebrow]').textContent = real
     ? 'Un regalo para ti'
     : 'Así llega tu regalo';

@@ -1,9 +1,11 @@
 ---
 import { SERVICE_LINKS } from '../../data/navigation.js';
+import { withoutGiftLinks } from '../../scripts/checkout/gift-build.js';
 import { padNumber } from '../../scripts/utils/format.js';
 
 /** @typedef {{ link: { key: string, label: string } }} Props */
 const { link } = Astro.props;
+const services = await withoutGiftLinks(SERVICE_LINKS);
 ---
 
 <div class="dropdown" data-dropdown>
@@ -29,7 +31,7 @@ const { link } = Astro.props;
     </svg>
   </button>
   <div class="dropdown__panel" role="menu">
-    {SERVICE_LINKS.map((item, index) => (
+    {services.map((item, index) => (
       <a class="dropdown__item" href={item.href} role="menuitem">
         <span class="dropdown__number">{padNumber(index + 1)}</span>
         <span class="dropdown__text">

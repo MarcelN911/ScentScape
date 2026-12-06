@@ -7,10 +7,12 @@
 import CodePanel from '../../components/regalo/CodePanel.astro';
 import InfoRow from '../../components/regalo/InfoRow.astro';
 import WhatsAppIcon from '../../components/ui/WhatsAppIcon.astro';
+import { getGiftRules } from '../../scripts/checkout/gift-build.js';
 import { formatCOP } from '../../scripts/utils/format.js';
 
 /** @typedef {{ gift: object }} Props */
 const { gift } = Astro.props;
+const { activas: sellsGiftCards } = await getGiftRules();
 ---
 
 <div class="regalo-info" aria-hidden="true" data-regalo-info>
@@ -37,13 +39,15 @@ const { gift } = Astro.props;
     <a class="regalo-info__cta" href="/productos/" data-regalo-cta>
       Elegir mi perfume <span>→</span>
     </a>
-    <a class="regalo-info__wa" href="/gift-card/" target="_blank" rel="noopener" data-regalo-wa>
+    <a class="regalo-info__wa" href="https://wa.me/" target="_blank" rel="noopener" data-regalo-wa>
       <WhatsAppIcon size={16} />
       <span data-regalo-wa-label>Agradecer por WhatsApp</span>
     </a>
-    <a class="outline-btn regalo-info__give" href="/gift-card/" hidden data-regalo-give>
-      Regalar una Gift Card <span>→</span>
-    </a>
+    {sellsGiftCards && (
+      <a class="outline-btn regalo-info__give" href="/gift-card/" hidden data-regalo-give>
+        Regalar una Gift Card <span>→</span>
+      </a>
+    )}
   </div>
 </div>
 

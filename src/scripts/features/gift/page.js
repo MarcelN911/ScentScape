@@ -1,10 +1,5 @@
 /* Seite "Gift Card": Farbe, Betrag, Namen, Nachricht, Lieferart, Vorschau und "In den Warenkorb". */
-import {
-  GIFT_AMOUNTS,
-  GIFT_COLORS,
-  GIFT_DEFAULTS,
-  GIFT_DELIVERY,
-} from '../../../data/gift-card.js';
+import { GIFT_COLORS, GIFT_DEFAULTS, GIFT_DELIVERY } from '../../../data/gift-card.js';
 import { giftCardRules, loadSettings } from '../../checkout/settings.js';
 import { addWithFeedback } from '../../cart/add-to-cart.js';
 import { giftCardImage } from '../../cart/gift-image.js';
@@ -163,8 +158,11 @@ function bindGift(gift, signal) {
 /* Sobald nexomar geantwortet hat: Rahmen und "an/aus" der Gift Cards übernehmen */
 function applyRules(gift, signal) {
   if (signal.aborted) return;
-  fitAmount(gift.state, GIFT_AMOUNTS, giftCardRules());
-  render(gift);
+  const rules = giftCardRules();
+  // Zwischen dem Ausschalten in nexomar und dem neuen Build: die Seite gibt es nicht mehr.
+  if (rules.activas === false) return window.location.replace('/');
+  fitAmount(gift.state, JSON.parse(gift.root.dataset.giftAmounts), rules);
+  return render(gift);
 }
 
 export function initGiftPage(signal) {
@@ -175,7 +173,7 @@ export function initGiftPage(signal) {
     root,
     card,
     form: root.querySelector('[data-gift-form]'),
-    state: createGiftState(),
+    state: createGiftState(Number(root.dataset.giftDefault)),
   };
   bindGift(gift, signal);
   render(gift);

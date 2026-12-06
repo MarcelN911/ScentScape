@@ -1,18 +1,20 @@
 ---
 /* Linke Bühne der Gift-Card-Seite: Karte, Farbwahl und Umdrehen. */
 import GiftCard from '../../components/gift/GiftCard.astro';
-import { GIFT_COLORS, GIFT_DEFAULT_AMOUNT, GIFT_DEFAULTS } from '../../data/gift-card.js';
+import { GIFT_COLORS, GIFT_DEFAULTS } from '../../data/gift-card.js';
 import { formatCOP } from '../../scripts/utils/format.js';
 
+/** @typedef {{ amount: number, months: number }} Props */
+const { amount, months } = Astro.props;
 const front = {
-  amount: formatCOP(GIFT_DEFAULT_AMOUNT),
+  amount: formatCOP(amount),
   to: GIFT_DEFAULTS.to,
   from: GIFT_DEFAULTS.from,
 };
 const back = {
   message: GIFT_DEFAULTS.message,
   code: 'SC-GIFT-••••',
-  valid: 'Válida 12 meses',
+  valid: `Válida ${months} meses`,
   faded: true,
 };
 ---

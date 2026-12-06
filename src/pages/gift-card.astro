@@ -6,27 +6,39 @@ import { GIFT_COLORS, GIFT_TITLE } from '../data/gift-card.js';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GiftForm from '../sections/gift/GiftForm.astro';
 import GiftStage from '../sections/gift/GiftStage.astro';
+import RedirectHome from '../components/page/RedirectHome.astro';
+import { getGiftOffer } from '../scripts/checkout/gift-build.js';
+
+/* Verkauft die Tienda in nexomar keine Gift Cards, gibt es die Seite nicht (Weiterleitung). */
+const offer = await getGiftOffer();
 ---
 
-<BaseLayout
-  title="Gift Card | Regala un aroma · ScentScape"
-  description="Regala un aroma: una gift card con el monto que elijas. Quien la recibe elige su perfume en la tienda."
->
-  <main data-gift-page>
-    <SplitPage word="Gift Card · Gift Card ·" glow={GIFT_COLORS[0].glow}>
-      <GiftStage slot="stage" />
-      <PageIntro
-        crumb="Gift Card"
-        eyebrow="Tarjeta regalo"
-        title={GIFT_TITLE}
-        label="Regala un aroma."
-        lead="Quien la recibe elige su perfume en la tienda, en cualquier fragancia o tamaño. Válida por 12 meses."
-      />
-      <GiftForm />
-    </SplitPage>
-    <GiftMini />
-  </main>
-</BaseLayout>
+{!offer.rules.activas && <RedirectHome />}
+{offer.rules.activas && (
+  <BaseLayout
+    title="Gift Card | Regala un aroma · ScentScape"
+    description="Regala un aroma: una gift card con el monto que elijas. Quien la recibe elige su perfume en la tienda."
+  >
+    <main
+      data-gift-page
+      data-gift-amounts={JSON.stringify(offer.amounts)}
+      data-gift-default={offer.defaultAmount}
+    >
+      <SplitPage word="Gift Card · Gift Card ·" glow={GIFT_COLORS[0].glow}>
+        <GiftStage slot="stage" amount={offer.defaultAmount} months={offer.rules.meses} />
+        <PageIntro
+          crumb="Gift Card"
+          eyebrow="Tarjeta regalo"
+          title={GIFT_TITLE}
+          label="Regala un aroma."
+          lead={`Quien la recibe elige su perfume en la tienda, en cualquier fragancia o tamaño. Válida por ${offer.rules.meses} meses.`}
+        />
+        <GiftForm offer={offer} />
+      </SplitPage>
+      <GiftMini amount={offer.defaultAmount} />
+    </main>
+  </BaseLayout>
+)}
 
 <style is:global>
   /*

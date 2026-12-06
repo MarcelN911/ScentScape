@@ -1,24 +1,22 @@
 ---
 /* Formular der Gift Card: Betrag, Namen, Nachricht, Lieferart. Bedienung: scripts/features/gift/page.js */
-import {
-  GIFT_AMOUNTS,
-  GIFT_DEFAULT_AMOUNT,
-  GIFT_DELIVERY,
-  GIFT_LIMITS,
-} from '../../data/gift-card.js';
+import { GIFT_DELIVERY, GIFT_LIMITS } from '../../data/gift-card.js';
 import { formatCOP } from '../../scripts/utils/format.js';
+
+/** @typedef {{ offer: { rules: { minimo: number, maximo: number }, amounts: number[], defaultAmount: number } }} Props */
+const { offer } = Astro.props;
 ---
 
 <form id="gift-form" class="form-card reveal-late gift-form" data-gift-form novalidate>
   <div class="field-group">
     <span class="field-label">01 · Monto</span>
     <div class="gift-form__amounts" role="radiogroup" aria-label="Monto">
-      {GIFT_AMOUNTS.map((amount) => (
+      {offer.amounts.map((amount) => (
         <button
           class="choice-pill"
           type="button"
           role="radio"
-          aria-checked={amount === GIFT_DEFAULT_AMOUNT ? 'true' : 'false'}
+          aria-checked={amount === offer.defaultAmount ? 'true' : 'false'}
           data-gift-amount-option={amount}
         >
           {formatCOP(amount)}
@@ -37,7 +35,7 @@ import { formatCOP } from '../../scripts/utils/format.js';
       </label>
     </div>
     <span class="gift-form__range" data-gift-range>
-      Desde $50.000 hasta $5.000.000
+      Desde {formatCOP(offer.rules.minimo)} hasta {formatCOP(offer.rules.maximo)}
     </span>
   </div>
   <div class="gift-form__names">
@@ -90,7 +88,7 @@ import { formatCOP } from '../../scripts/utils/format.js';
   </div>
   <div class="field-group">
     <button class="submit-btn" type="submit" data-gift-submit>
-      Añadir al carrito · <span data-gift-total>{formatCOP(GIFT_DEFAULT_AMOUNT)}</span>{' '}
+      Añadir al carrito · <span data-gift-total>{formatCOP(offer.defaultAmount)}</span>{' '}
       <span>→</span>
     </button>
     <span class="form-hint" data-gift-hint>

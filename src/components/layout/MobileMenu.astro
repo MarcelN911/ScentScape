@@ -6,11 +6,13 @@
  * Bedienung: scripts/layout/menu.js (Klasse is-open, Ursprung der Blende --cx/--cy).
  */
 import { MENU_LINKS, MENU_SERVICES } from '../../data/navigation.js';
+import { withoutGiftLinks } from '../../scripts/checkout/gift-build.js';
 import { padNumber } from '../../scripts/utils/format.js';
 import Icon from '../ui/Icon.astro';
 import MenuFoot from './MenuFoot.astro';
 
 const step = (index, base, gap) => `--delay:${base + index * gap}ms`;
+const services = await withoutGiftLinks(MENU_SERVICES);
 ---
 
 <div class="menu" data-menu aria-hidden="true" transition:persist="mobile-menu">
@@ -60,7 +62,7 @@ const step = (index, base, gap) => `--delay:${base + index * gap}ms`;
         <span></span>Servicios
       </p>
       <ul>
-        {MENU_SERVICES.map((service) => (
+        {services.map((service) => (
           <li>
             <a href={service.href} tabindex="-1" data-menu-link>
               <strong>{service.title}</strong>

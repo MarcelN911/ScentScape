@@ -5,14 +5,16 @@
  * Ort und Versand in einer Zeile. Alle anderen Links stehen im Menü.
  */
 import { INSTAGRAM_URL, WHATSAPP_NUMBER } from '../../scripts/config.js';
+import { withoutGiftLinks } from '../../scripts/checkout/gift-build.js';
 import WhatsAppIcon from '../ui/WhatsAppIcon.astro';
 
-const LINKS = [
+const ALL_LINKS = [
   { label: 'Productos', href: '/productos/' },
   { label: 'Gift Card', href: '/gift-card/' },
   { label: 'Nosotros', href: '/nosotros/' },
   { label: 'Contacto', href: '/contacto/' },
 ];
+const LINKS = await withoutGiftLinks(ALL_LINKS);
 ---
 
 <div class="footer-mini">

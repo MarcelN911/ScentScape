@@ -1,12 +1,12 @@
 /* Zustand und Eingaben des Gift-Card-Formulars. Rahmen und "an/aus" kommen aus nexomar (rules). */
-import { GIFT_DEFAULT_AMOUNT, GIFT_DEFAULTS, GIFT_DELIVERY } from '../../../data/gift-card.js';
+import { GIFT_DEFAULTS, GIFT_DELIVERY } from '../../../data/gift-card.js';
 import { formatCOP } from '../../utils/format.js';
 
 export const GIFT_OFF_HINT =
   'Por ahora no vendemos gift cards en línea. Escríbenos por WhatsApp y te ayudamos.';
 
-export function createGiftState() {
-  return { color: 0, amount: GIFT_DEFAULT_AMOUNT, custom: 0, delivery: 0, back: false };
+export function createGiftState(amount) {
+  return { color: 0, amount, custom: 0, delivery: 0, back: false };
 }
 
 export const valueOf = (state) => state.custom || state.amount;

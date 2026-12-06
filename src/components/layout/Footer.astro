@@ -1,5 +1,6 @@
 ---
 import { FOOTER_COLUMNS } from '../../data/navigation.js';
+import { withoutGiftLinks } from '../../scripts/checkout/gift-build.js';
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
@@ -20,7 +21,13 @@ const contact = {
     { label: 'Envíos a todo Colombia' },
   ],
 };
-const columns = [...FOOTER_COLUMNS, contact];
+const linkColumns = await Promise.all(
+  FOOTER_COLUMNS.map(async (column) => ({
+    ...column,
+    links: await withoutGiftLinks(column.links),
+  })),
+);
+const columns = [...linkColumns, contact];
 ---
 
 <footer class="footer" transition:persist="site-footer">

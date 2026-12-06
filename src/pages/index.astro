@@ -9,12 +9,14 @@ import { storeSchema } from '../scripts/seo/store-schema.js';
 import Bestsellers from '../sections/home/Bestsellers.astro';
 import Families from '../sections/home/Families.astro';
 import GiftStory from '../sections/home/GiftStory.astro';
+import { getGiftRules } from '../scripts/checkout/gift-build.js';
 import HomeHero from '../sections/home/HomeHero.astro';
 import HomeIntro from '../sections/home/HomeIntro.astro';
 import TestStory from '../sections/home/TestStory.astro';
 import VideoReel from '../sections/home/VideoReel.astro';
 
 const catalog = await getCatalog();
+const { activas: sellsGiftCards } = await getGiftRules();
 const picked = BESTSELLER_SLUGS.map((slug) => findBySlug(catalog, slug)).filter(Boolean);
 const favorites = picked.length ? picked : bestsellers(catalog, BESTSELLER_SLUGS.length);
 const moreCount = Math.floor((catalog.length - favorites.length) / 10) * 10;
@@ -33,7 +35,7 @@ const moreCount = Math.floor((catalog.length - favorites.length) / 10) * 10;
     <Bestsellers products={favorites} moreCount={moreCount} />
     <TestStory />
     <Families />
-    <GiftStory />
+    {sellsGiftCards && <GiftStory />}
     <VideoReel />
     <VideoModal />
     <StoryModal />
