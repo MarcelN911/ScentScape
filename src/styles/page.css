@@ -129,6 +129,13 @@
   color: var(--navy);
 }
 
+/* Betrag außerhalb des Rahmens, den die Tienda in nexomar eingestellt hat */
+.choice-pill:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
 /* Großer Absende-Knopf */
 .submit-btn {
   display: flex;

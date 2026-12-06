@@ -1,5 +1,11 @@
 /* Seite "Gift Card": Farbe, Betrag, Namen, Nachricht, Lieferart, Vorschau und "In den Warenkorb". */
-import { GIFT_COLORS, GIFT_DEFAULTS, GIFT_DELIVERY } from '../../../data/gift-card.js';
+import {
+  GIFT_AMOUNTS,
+  GIFT_COLORS,
+  GIFT_DEFAULTS,
+  GIFT_DELIVERY,
+} from '../../../data/gift-card.js';
+import { giftCardRules, loadSettings } from '../../checkout/settings.js';
 import { addWithFeedback } from '../../cart/add-to-cart.js';
 import { giftCardImage } from '../../cart/gift-image.js';
 import { formatCOP } from '../../utils/format.js';
@@ -7,6 +13,8 @@ import { bindTilt, setColor, setFlipped, startIdle } from './card.js';
 import {
   amountScale,
   createGiftState,
+  fitAmount,
+  isForSale,
   isValid,
   readCustom,
   readTexts,
@@ -42,7 +50,7 @@ function paintSide(gift) {
 }
 
 function render(gift) {
-  renderForm(gift.form, gift.state);
+  renderForm(gift.form, gift.state, giftCardRules());
   paintAmount(gift.card, valueOf(gift.state));
   paintTexts(gift.card, gift.form);
   paintSide(gift);
@@ -122,7 +130,8 @@ function giftItem(gift) {
 function submit(gift, event) {
   event.preventDefault();
   const value = valueOf(gift.state);
-  if (!isValid(value)) return;
+  const rules = giftCardRules();
+  if (!isForSale(rules) || !isValid(value, rules)) return;
   const message = `Gift Card ${GIFT_COLORS[gift.state.color].name} · ${formatCOP(value)} · añadida`;
   addWithFeedback(giftItem(gift), gift.card, message);
   gift.state.back = false;
@@ -148,6 +157,14 @@ function bindGift(gift, signal) {
   initGiftMobile(gift, render, signal);
   bindTilt(gift.card, signal);
   signal.addEventListener('abort', startIdle(gift.card));
+  loadSettings().then(() => applyRules(gift, signal));
+}
+
+/* Sobald nexomar geantwortet hat: Rahmen und "an/aus" der Gift Cards übernehmen */
+function applyRules(gift, signal) {
+  if (signal.aborted) return;
+  fitAmount(gift.state, GIFT_AMOUNTS, giftCardRules());
+  render(gift);
 }
 
 export function initGiftPage(signal) {

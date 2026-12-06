@@ -66,7 +66,8 @@ function onKey(pick, event) {
 /* Die Liste steht fest am Bildschirm: Scrollt die Seite, schließt sie (Scrollen in der Liste nicht) */
 function closeOnPageScroll(pick, signal) {
   const close = (event) => {
-    if (pick.panel.contains(event.target)) return;
+    // resize kommt vom window, das kein Knoten ist: contains() würde dort einen Fehler werfen.
+    if (event.target instanceof Node && pick.panel.contains(event.target)) return;
     if (pick.panel.matches(':popover-open')) pick.panel.hidePopover();
   };
   addEventListener('scroll', close, { capture: true, passive: true, signal });

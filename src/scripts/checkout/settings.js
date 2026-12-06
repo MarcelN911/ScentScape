@@ -4,7 +4,7 @@
  * gilt FALLBACK: Versand "a calcular", kein Pago en línea.
  */
 import { ENDPOINTS, getJson } from '../api/client.js';
-import { FREE_SHIPPING_THRESHOLD } from '../config.js';
+import { FREE_SHIPPING_THRESHOLD, GIFT_CARD_MAX, GIFT_CARD_MIN } from '../config.js';
 import { EVENTS, emit } from '../core/events.js';
 import { readJson, writeJson } from '../utils/storage.js';
 
@@ -38,4 +38,18 @@ export async function loadSettings() {
     // nexomar nicht erreichbar: es bleibt beim letzten Stand.
   }
   return settings;
+}
+
+/**
+ * Gift Cards laut nexomar: ob sie verkauft werden und in welchem Rahmen.
+ * activas: null, solange nexomar nicht geantwortet hat; dann gilt der Rahmen aus config.js.
+ */
+export function giftCardRules() {
+  const gift = settings.giftCards ?? {};
+  const known = Number.isFinite(gift.minimo) && Number.isFinite(gift.maximo);
+  return {
+    activas: known ? Boolean(gift.activas) : null,
+    minimo: known ? gift.minimo : GIFT_CARD_MIN,
+    maximo: known ? gift.maximo : GIFT_CARD_MAX,
+  };
 }

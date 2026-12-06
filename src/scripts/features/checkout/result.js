@@ -5,7 +5,7 @@
 import { CHECKOUT_ERRORS } from '../../../data/checkout.js';
 import { removeCode } from '../../cart/discount.js';
 import { removeGiftCard } from '../../cart/gift-redeem.js';
-import { clearCart } from '../../cart/store.js';
+import { clearCart, getItems, removeItem } from '../../cart/store.js';
 import { createOrder } from '../../checkout/order.js';
 
 /** { data } bei Erfolg, { error } bei einer Ablehnung, { offline: true } ohne Verbindung. */
@@ -18,11 +18,22 @@ export async function sendOrder(order) {
   }
 }
 
+/** Gekaufte Gift Cards, die nexomar gerade nicht annimmt, kommen aus der Bolsa. */
+function removeGiftPurchases() {
+  const gifts = getItems().filter((item) => item.giftCard);
+  gifts.forEach((item) => removeItem(item.sku));
+  return gifts.length > 0;
+}
+
 /** Ein abgelehnter Code fliegt raus, damit die Summe auf der Seite wieder stimmt. */
 function rejection(data) {
   if (data.codigoInvalido) removeCode();
   if (data.giftCardInvalida) removeGiftCard();
-  return data.error || CHECKOUT_ERRORS.network;
+  const error = data.error || CHECKOUT_ERRORS.network;
+  if (data.compraGiftCardInvalida && removeGiftPurchases()) {
+    return `${error}. Quitamos la gift card de tu bolsa.`;
+  }
+  return error;
 }
 
 export function thanksPath(data, via) {
