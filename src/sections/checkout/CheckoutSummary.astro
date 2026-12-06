@@ -32,9 +32,8 @@ import CodeForm from '../../components/checkout/CodeForm.astro';
 
   <div class="sum__codes">
     <CodeForm kind="promo" label="Código de descuento" placeholder="Ej. BIENVENIDA" />
-    <div data-gift-wrap hidden>
-      <CodeForm kind="gift" label="Gift card" placeholder="Ej. GC-K7M2-9QXP-4HTW" />
-    </div>
+    <!-- Einlösen geht immer, auch wenn die Tienda online keine Gift Cards verkauft (Karten aus dem Laden) -->
+    <CodeForm kind="gift" label="Gift card" placeholder="Ej. GC-K7M2-9QXP-4HTW" />
   </div>
 
   <dl class="sum__rows">

@@ -29,9 +29,6 @@ function render(page) {
   const settings = getSettings();
   page.state.method ??= settings.bold.activo ? 'bold' : null;
   renderEmpty(page.root, items.length === 0 && !page.state.busy);
-  page.root.querySelector('[data-gift-wrap]').hidden = !(
-    settings.giftCards.activas || getGiftCard()
-  );
   renderSummary(page.root, items, summary, { promo: getRule()?.codigo ?? '' });
   renderCodes(page.root, summary);
   renderPayment(page.root, { method: page.state.method ?? 'whatsapp' }, settings, summary);
