@@ -1,0 +1,10 @@
+import{i as e,n as t,r as n}from"./config.RS8p5r0R.js";import{n as r,t as i}from"./client.CkJbRC8x.js";import{n as a,t as o}from"./events.UymBi2u8.js";import{r as s,t as c}from"./storage.BOGEA-nr.js";import{t as l}from"./gift-card.CgMwTEbe.js";var u={activas:!0,minimo:e,maximo:n,meses:12};function d(e){let t=e?.giftCards??{};if(!Number.isFinite(t.minimo)||!Number.isFinite(t.maximo))return null;let n=Number.isFinite(t.meses)?t.meses:u.meses;return{activas:!!t.activas,minimo:t.minimo,maximo:t.maximo,meses:n}}var f=`ss_checkout_settings`,p={bold:{activo:!1},envio:{costo:null,gratisDesde:t},giftCards:{activas:!1}},m=typeof sessionStorage>`u`?p:c(sessionStorage,f,p);function h(){return m}var g=e=>!!(e?.bold&&e.envio&&e.giftCards);async function _(){try{let e=await r(i.checkoutConfig);if(!g(e))return m;m=e,s(sessionStorage,f,m),a(o.cartChange)}catch{}return m}function v(){return d(m)??{...u,activas:null}}function y(e){return e.match(/#[0-9a-f]{3,8}/gi)??[`#1E2342`]}function b(e){return e.map((t,n)=>`<stop offset="${n/Math.max(1,e.length-1)*100}%" stop-color="${t}"/>`).join(``)}function x(e){return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">${b(y(e.background))}</linearGradient></defs>
+<g transform="rotate(-8 120 120)">
+<rect x="22" y="58" width="196" height="124" rx="14" fill="url(#g)"/>
+<rect x="22.5" y="58.5" width="195" height="123" rx="13.5" fill="none" stroke="${e.line}"/>
+<text x="40" y="86" fill="${e.ink}" font-family="Helvetica,Arial,sans-serif" font-size="11" letter-spacing="3">GIFT CARD</text>
+<text x="40" y="150" fill="${e.amount}" font-family="Georgia,serif" font-style="italic" font-size="30">ScentScape</text>
+<line x1="40" y1="164" x2="200" y2="164" stroke="${e.line}"/>
+</g>
+</svg>`}function S(e){let t=l.find(t=>t.name===e)??l[0];return`data:image/svg+xml,${encodeURIComponent(x(t))}`}function C(e){return e.giftCard?S(e.color):e.image}export{_ as a,v as i,C as n,h as r,S as t};
